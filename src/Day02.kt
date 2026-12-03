@@ -1,3 +1,5 @@
+import java.util.PriorityQueue
+
 /**
  * The waypoints appear in a repeating pattern of six colors:
  * red (r),
@@ -41,6 +43,7 @@ fun bubbleSortByDistanceToStartWaypoint(waypoints: CharArray, startWaypoint: Cha
 /**
  * For part1, I watched Maia's solution for part 1 in the Day 2 YouTube video
  * For part2, I solved by myself using bubble sort before watching the rest of the Day 2 YouTube video
+ * Then for part2PriorityQueue, I wanted to use a PriorityQueue with a comparator that checks the distance from the starting waypoint
  */
 fun main() {
     fun part1(input: List<String>): Int {
@@ -67,6 +70,21 @@ fun main() {
         bubbleSortByDistanceToStartWaypoint(waypoints, startWaypoint)
 
         return part1(listOf(waypoints.concatToString()))
+    }
+
+    fun part2PriorityQueue(input: List<String>): Int {
+        // The robot starts at a red waypoint
+        val startWaypoint = 'r'
+
+        val waypoints = input.first().toCharArray()
+
+        val pq = PriorityQueue<Char>(compareByDescending { calcDistance(startWaypoint, it) }).apply {
+            addAll(waypoints.toList())
+        }
+
+        val sortedWaypoints = generateSequence { pq.poll() }.toList().toCharArray()
+
+        return part1(listOf(sortedWaypoints.concatToString()))
     }
 
     // Test if implementation meets criteria from the description, like:
@@ -105,9 +123,14 @@ fun main() {
     check(part2(listOf("groovyyoyo")) == 55)
     check(part2(listOf("roygbvroygbvroygbv")) == 103)
 
+    check(part2PriorityQueue(listOf("vrvbvg")) == 33)
+    check(part2PriorityQueue(listOf("groovyyoyo")) == 55)
+    check(part2PriorityQueue(listOf("roygbvroygbvroygbv")) == 103)
+
     // Read the input from the `src/Day02.txt` file.
     val input = readInput("Day02")
     part1(input).println()
     part2(input).println()
+    part2PriorityQueue(input).println()
 }
 
