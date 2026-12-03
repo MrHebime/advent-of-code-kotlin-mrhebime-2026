@@ -1,5 +1,8 @@
 import kotlin.collections.map
 
+/**
+ * For part1 and part2, I watched the Day 1 YouTube video
+ */
 fun main() {
     fun part1(input: List<String>): Long {
         // convert strings to ints
