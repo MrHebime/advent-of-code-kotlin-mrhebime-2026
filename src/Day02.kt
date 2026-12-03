@@ -43,7 +43,6 @@ fun bubbleSortByDistanceToStartWaypoint(waypoints: CharArray, startWaypoint: Cha
  * For part2, I solved by myself using bubble sort before watching the rest of the Day 2 YouTube video
  */
 fun main() {
-    // for part 1, I watched Maia's solution for part 1 in the Day 2 video
     fun part1(input: List<String>): Int {
         var totalDistance = 0
 
@@ -59,7 +58,6 @@ fun main() {
         return totalDistance
     }
 
-    // for part 2, I solved by myself
     fun part2(input: List<String>): Int {
         // The robot starts at a red waypoint
         val startWaypoint = 'r'
