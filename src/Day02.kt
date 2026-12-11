@@ -1,4 +1,5 @@
 import java.util.PriorityQueue
+import kotlin.time.measureTime
 
 /**
  * The waypoints appear in a repeating pattern of six colors:
@@ -43,7 +44,7 @@ fun bubbleSortByDistanceToStartWaypoint(waypoints: CharArray, startWaypoint: Cha
 /**
  * For part1, I watched Maia's solution for part 1 in the Day 2 YouTube video
  * For part2, I solved by myself using bubble sort before watching the rest of the Day 2 YouTube video
- * Then for part2PriorityQueue, I wanted to use a PriorityQueue with a comparator that checks the distance from the starting waypoint
+ * Then for part2PriorityQueue, I solved by myself using a PriorityQueue with a comparator that checks the distance from the starting waypoint
  */
 fun main() {
     fun part1(input: List<String>): Int {
@@ -129,8 +130,17 @@ fun main() {
 
     // Read the input from the `src/Day02.txt` file.
     val input = readInput("Day02")
-    part1(input).println()
-    part2(input).println()
-    part2PriorityQueue(input).println()
+
+    measureTime {
+        part1(input).println()
+    }.let(::println)
+
+    measureTime {
+        part2(input).println()
+    }.let(::println)
+
+    measureTime {
+        part2PriorityQueue(input).println()
+    }.let(::println)
 }
 
