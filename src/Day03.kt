@@ -1,3 +1,5 @@
+import kotlin.time.measureTime
+
 const val TREE = '#'
 
 fun findAllTrees(input: List<String>): List<Pair<Int, Int>> {
@@ -6,7 +8,7 @@ fun findAllTrees(input: List<String>): List<Pair<Int, Int>> {
     for ((i, row) in input.withIndex()) {
         for ((j, col) in row.toCharArray().withIndex()) {
             if (TREE == col) {
-                println("Tree ($TREE) found at ($i, $j)")
+                // println("Tree ($TREE) found at ($i, $j)")
                 trees.add(Pair(i, j))
             }
         }
@@ -23,6 +25,7 @@ fun findAllTrees(input: List<String>): List<Pair<Int, Int>> {
  * - I know bottom right will have the same col value as top right
  * - The bottom left row value will be (top left row value - length)
  * - The bottom right row value will be (top right row value - length)
+ *
  * I solved part 2 on my own before watching the Day 3 YouTube video
  * - The sides of the squares become the hypotenuses of right triangles
  * - The sides of the right triangles represent the column difference and row difference between 2 points
@@ -60,11 +63,11 @@ fun main() {
                     if (trees.containsAll(listOf(expectedBottomLeft, expectedBottomRight))
                     ) {
                         numOfSquares++
-                        println("Square found at: ")
-                        println(" - Top left: ${trees[i].first}, ${trees[i].second}")
-                        println(" - Top right: ${trees[j].first}, ${trees[j].second}")
-                        println(" - Bottom left: ${expectedBottomLeft.first}, ${expectedBottomLeft.second}")
-                        println(" - Bottom right: ${expectedBottomRight.first}, ${expectedBottomRight.second}")
+                        // println("Square found at: ")
+                        // println(" - Top left: ${trees[i].first}, ${trees[i].second}")
+                        // println(" - Top right: ${trees[j].first}, ${trees[j].second}")
+                        // println(" - Bottom left: ${expectedBottomLeft.first}, ${expectedBottomLeft.second}")
+                        // println(" - Bottom right: ${expectedBottomRight.first}, ${expectedBottomRight.second}")
                     }
                 }
             }
@@ -98,11 +101,11 @@ fun main() {
                     if (trees.containsAll(listOf(expectedBottomLeft, expectedBottomRight))
                     ) {
                         numOfSquares++
-                        println("Square found at: ")
-                        println(" - Top left: ${trees[i].first}, ${trees[i].second}")
-                        println(" - Top right: ${trees[j].first}, ${trees[j].second}")
-                        println(" - Bottom left: ${expectedBottomLeft.first}, ${expectedBottomLeft.second}")
-                        println(" - Bottom right: ${expectedBottomRight.first}, ${expectedBottomRight.second}")
+                        // println("Square found at: ")
+                        // println(" - Top left: ${trees[i].first}, ${trees[i].second}")
+                        // println(" - Top right: ${trees[j].first}, ${trees[j].second}")
+                        // println(" - Bottom left: ${expectedBottomLeft.first}, ${expectedBottomLeft.second}")
+                        // println(" - Bottom right: ${expectedBottomRight.first}, ${expectedBottomRight.second}")
                     }
                 }
             }
@@ -345,6 +348,11 @@ fun main() {
 
     // Read the input from the `src/Day03.txt` file.
     val input = readInput("Day03")
-    part1(input).println()
-    part2(input).println()
+    measureTime {
+        part1(input).println()
+    }.let(::println)
+
+    measureTime {
+        part2(input).println()
+    }.let(::println)
 }
